@@ -135,7 +135,7 @@
 
       function runSearch() {
         const query = search.value.trim().toLocaleLowerCase();
-        const terms = query.split(/\\s+/).filter(Boolean);
+        const terms = query.split(/\s+/).filter(Boolean);
         let matches = 0;
 
         searchable.forEach(element => {
