@@ -3,71 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0d">
-  <meta name="description" content="Official help and troubleshooting for the Supernova-A16 emulator.">
-  <title>Supernova-A16 Help Center</title>
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Support, troubleshooting, and project information for the Supernova-A16 emulator.">
+  <title>Supernova-A16 — Help Center</title>
   <style>
-    :root{color-scheme:dark;--bg:#090a0d;--panel:#13161c;--line:#272c36;--text:#f4f6fb;--muted:#a6adbb;--blue:#4b91ff}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2a43 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .wrap{width:min(900px,calc(100% - 36px));margin:auto}.top{padding:24px 0;border-bottom:1px solid var(--line);font-weight:650;letter-spacing:.2px}.mark{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border:1px solid #52627a;border-radius:9px;color:#9fc5ff}
-    header{padding:76px 0 48px} .eyebrow{color:#9fc5ff;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
-    h1{font-size:clamp(38px,7vw,62px);line-height:1.05;letter-spacing:-2px;margin:14px 0} .lead{max-width:650px;color:var(--muted);font-size:18px}
-    .notice{margin:22px 0 0;padding:15px 18px;border:1px solid #34445d;border-radius:14px;background:#101a29;color:#cbdcff}
-    h2{font-size:23px;letter-spacing:-.5px;margin:0 0 12px}.section{padding:28px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-    .card{display:block;padding:20px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#171b23,#101319);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s}
-    .card:hover{border-color:#526f9c;transform:translateY(-2px)}.card h3{margin:0 0 7px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}
-    .tag{display:inline-block;margin-bottom:12px;color:#9fc5ff;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-    .steps{padding-left:22px;color:var(--muted)}.steps li{padding:5px 0}.steps strong{color:var(--text)}
-    footer{margin-top:42px;padding:24px 0 38px;border-top:1px solid var(--line);color:#818999;font-size:13px}
-    a.inline{color:#9fc5ff} .small{color:#818999;font-size:13px}
+    :root{color-scheme:dark;--bg:#080b12;--panel:#101725;--panel2:#121d2d;--line:#26364d;--text:#f4f7ff;--muted:#a4b1c5;--blue:#8dbaff;--cyan:#74e0e6;--max:1080px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b3c69 0,transparent 47%),radial-gradient(ellipse at 100% 55%,#10243b 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:720;letter-spacing:.1px}.brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid #6da9f566;border-radius:12px;background:linear-gradient(145deg,#244d7b,#111e31);color:#c5e1ff;font-size:17px;box-shadow:0 0 26px #4b9bff20}
+    .brand small{display:block;color:#899bb5;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;line-height:1.2;margin-top:2px}
+    .nav-link{font-size:13px;color:#c2d0e3;text-decoration:none;border:1px solid #ffffff20;padding:9px 14px;border-radius:999px;transition:.2s}.nav-link:hover{border-color:#83b7ff;color:#fff;background:#ffffff08}
+    .hero{padding:82px 0 58px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid #6ea9ee45;border-radius:999px;background:#14243a99;color:#b8d8ff;font-size:11px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    h1{max-width:780px;margin:22px 0 16px;font-size:clamp(44px,8vw,78px);line-height:.99;letter-spacing:-4px;font-weight:760}h1 span{background:linear-gradient(100deg,#fff 15%,#9bc9ff 58%,#74e0e6);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero-copy{max-width:650px;margin:0;color:#afbdd1;font-size:clamp(16px,2.3vw,19px)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border-radius:12px;text-decoration:none;font-size:14px;font-weight:700;transition:transform .18s,border-color .18s}.btn:hover{transform:translateY(-2px)}.btn-primary{color:#07111d;background:linear-gradient(110deg,#b5d8ff,#7fe1e5);box-shadow:0 8px 30px #64b6e52b}.btn-secondary{border:1px solid #ffffff28;background:#ffffff08;color:#e2ebf8}
+    .hero-foot{margin-top:43px;padding-top:18px;border-top:1px solid #ffffff16;display:flex;gap:24px;flex-wrap:wrap;color:#8495ad;font-size:12px}.hero-foot span{display:flex;align-items:center;gap:8px}.hero-foot b{color:#d5e5f8;font-weight:650}
+    .notice{display:grid;grid-template-columns:42px 1fr;gap:15px;align-items:start;padding:20px 22px;border:1px solid #527fb05c;border-radius:17px;background:linear-gradient(115deg,#142943e8,#101b2bdb);box-shadow:0 18px 55px #0003}.notice-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:#80baff18;color:#a9d0ff;font-size:19px}.notice strong{display:block;margin-bottom:3px;font-size:15px}.notice p{margin:0;color:#aebdd1;font-size:14px}
+    main{padding:30px 0 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:62px 0 20px}.kicker{color:#83b7ff;font-size:11px;font-weight:750;letter-spacing:1.8px;text-transform:uppercase}.section-head h2{margin:5px 0 0;font-size:clamp(25px,4vw,34px);line-height:1.15;letter-spacing:-1px}.section-head p{margin:0;color:#8fa0b8;font-size:13px}
+    .search{width:min(290px,100%);position:relative}.search input{width:100%;padding:12px 14px 12px 40px;border:1px solid #ffffff20;border-radius:12px;background:#101725;color:#fff;font:inherit;font-size:13px;outline:none}.search input:focus{border-color:#83b7ff;box-shadow:0 0 0 3px #83b7ff20}.search:before{content:"⌕";position:absolute;left:14px;top:5px;color:#93a8c4;font-size:23px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{position:relative;display:block;min-height:166px;padding:22px;border:1px solid #ffffff17;border-radius:17px;background:linear-gradient(145deg,#121d2d,#0e1521);text-decoration:none;overflow:hidden;transition:transform .2s,border-color .2s,background .2s}.card:after{content:"↗";position:absolute;right:20px;top:18px;color:#7188a6;font-size:18px;transition:transform .2s}.card:hover{transform:translateY(-3px);border-color:#6ca9ed80;background:linear-gradient(145deg,#172944,#101b2c)}.card:hover:after{transform:translate(2px,-2px);color:#b9d9ff}.card-icon{width:37px;height:37px;display:grid;place-items:center;margin-bottom:16px;border:1px solid #80baff38;border-radius:11px;background:#80baff12;color:#a9d0ff;font-size:17px}.card .tag{color:#8ebdff;font-size:10px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.card h3{margin:5px 0 7px;font-size:18px;letter-spacing:-.3px}.card p{max-width:420px;margin:0;color:#98a8bd;font-size:13px;line-height:1.55}.empty{display:none;padding:22px;color:#a4b1c5;border:1px dashed #ffffff25;border-radius:14px;text-align:center;font-size:14px}
+    .article{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:26px 0;border-top:1px solid #ffffff16}.article-label{color:#85baff;font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.article h3{margin:0 0 8px;font-size:20px;letter-spacing:-.4px}.article p{margin:0 0 10px;color:#a5b3c7;font-size:14px}.article p:last-child{margin-bottom:0}
+    .steps{display:grid;gap:10px;margin:17px 0 0;padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;color:#aab8cb;font-size:14px}.steps li:before{content:counter(step);display:grid;place-items:center;width:29px;height:29px;border:1px solid #6ca9ed55;border-radius:9px;background:#80baff12;color:#b8d8ff;font-size:12px;font-weight:750}.steps strong{color:#f1f5fb}
+    .callout{margin:20px 0 0;padding:15px 17px;border-left:2px solid #78cbd7;background:#10212a;color:#a8c4ce;font-size:13px;border-radius:0 10px 10px 0}
+    .repo-panel{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:52px 0 0;padding:25px;border:1px solid #ffffff1c;border-radius:18px;background:linear-gradient(110deg,#172b45,#111a29)}.repo-panel h2{margin:0 0 5px;font-size:21px}.repo-panel p{margin:0;color:#a4b4c9;font-size:13px}.repo-panel .btn{white-space:nowrap}
+    footer{margin-top:64px;padding:24px 0 34px;border-top:1px solid #ffffff16;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#718198;font-size:12px}.footer-brand{color:#b5c5d9;font-weight:650}
+    @media(max-width:650px){.wrap{width:min(var(--max),calc(100% - 30px))}.nav{height:66px}.hero{padding:64px 0 42px}h1{letter-spacing:-2.5px}.hero-foot{gap:12px 18px}.section-head{align-items:stretch;flex-direction:column;margin-top:48px}.search{width:100%}.grid{grid-template-columns:1fr}.card{min-height:145px}.article{grid-template-columns:1fr;gap:8px}.repo-panel{align-items:flex-start;flex-direction:column}.notice{padding:17px}.nav-link{padding:8px 11px;font-size:12px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top"><span class="mark">S</span>Supernova-A16 <span class="small">/ Help Center</span></div>
-    <header>
-      <div class="eyebrow">Official support</div>
-      <h1>How can we help?</h1>
-      <p class="lead">Guides and troubleshooting information for Supernova-A16. Find explanations for emulator errors, understand SpringBoard, and learn what to do when a session stops unexpectedly.</p>
-      <div class="notice"><strong>Having a SpringBoard problem?</strong><br>Start with the SpringBoard crash guide below. It explains what the message means and what to try next.</div>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Supernova-A16 Help Center home"><span class="brand-mark">S</span><span>Supernova-A16<small>Help Center</small></span></a>
+      <a class="nav-link" href="https://github.com/piegeneral/Supernova-A16">View project ↗</a>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Support & documentation</div>
+      <h1>Find your way <span>forward.</span></h1>
+      <p class="hero-copy">Clear answers for Supernova-A16. Explore troubleshooting guides, understand the iOS boot process, and find the right place to report a problem.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#topics">Explore help topics <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-secondary" href="#springboard">SpringBoard crash guide</a>
+      </div>
+      <div class="hero-foot"><span>◈ <b>Project documentation</b></span><span>⌁ <b>Emulator troubleshooting</b></span><span>◎ <b>iPhone-friendly</b></span></div>
     </header>
+
+    <aside class="notice" aria-label="SpringBoard support notice">
+      <div class="notice-icon" aria-hidden="true">!</div>
+      <div><strong>Seeing a SpringBoard crash message?</strong><p>Start with the crash guide. It explains what the message means, what a restart can do, and what information is useful when reporting the issue.</p></div>
+    </aside>
+
     <main>
-      <section class="section">
-        <h2>Support topics</h2>
-        <div class="grid">
-          <a class="card" href="#springboard"><span class="tag">Troubleshooting</span><h3>SpringBoard crashed</h3><p>Understand the crash message and the recommended recovery steps.</p></a>
-          <a class="card" href="#springboard-basics"><span class="tag">Getting started</span><h3>What is SpringBoard?</h3><p>Learn what SpringBoard does in the iOS interface.</p></a>
-          <a class="card" href="#restart"><span class="tag">Recovery</span><h3>Restarting the emulator</h3><p>What restarting means and when to try it.</p></a>
-          <a class="card" href="#developer"><span class="tag">Technical</span><h3>Developer information</h3><p>Learn where to find project updates and report reproducible issues.</p></a>
+      <section id="topics">
+        <div class="section-head">
+          <div><div class="kicker">Browse the knowledge base</div><h2>What do you need help with?</h2><p>Choose a topic to jump straight to the information.</p></div>
+          <label class="search"><input id="topicSearch" type="search" placeholder="Search help topics…" aria-label="Search help topics"></label>
         </div>
+        <div class="grid" id="topicGrid">
+          <a class="card" data-search="springboard crash error troubleshooting stopped unexpectedly" href="#springboard"><span class="card-icon" aria-hidden="true">⌁</span><span class="tag">Troubleshooting</span><h3>SpringBoard crashed</h3><p>Understand the crash message and the recommended recovery steps.</p></a>
+          <a class="card" data-search="what is springboard ios home screen icons interface basics" href="#springboard-basics"><span class="card-icon" aria-hidden="true">▦</span><span class="tag">iOS basics</span><h3>What is SpringBoard?</h3><p>Learn what SpringBoard does and how it fits into iOS.</p></a>
+          <a class="card" data-search="restart reboot emulator recovery launch again" href="#restart"><span class="card-icon" aria-hidden="true">↻</span><span class="tag">Recovery</span><h3>Restarting the emulator</h3><p>When to restart, what to save first, and what to do if the issue returns.</p></a>
+          <a class="card" data-search="developer report issue logs bug source repository" href="#developer"><span class="card-icon" aria-hidden="true">⌘</span><span class="tag">Project info</span><h3>Developer information</h3><p>Find the source repository and learn what to include in a useful issue report.</p></a>
+        </div>
+        <div class="empty" id="emptyState" role="status">No matching topics. Try a different search.</div>
       </section>
-      <section class="section" id="springboard">
-        <h2>SpringBoard crash</h2>
-        <p class="lead">SpringBoard is the iOS system process responsible for the Home Screen and much of the system interface. If it stops unexpectedly, the emulator may be unable to display its normal interface.</p>
-        <p>This message does not by itself identify the underlying cause. It indicates that the SpringBoard process did not remain running.</p>
+
+      <section class="section" aria-labelledby="guides-heading">
+        <div class="section-head"><div><div class="kicker">Guides & answers</div><h2 id="guides-heading">Helpful information</h2></div></div>
+        <article class="article" id="springboard">
+          <div class="article-label">01 / Troubleshooting</div>
+          <div><h3>When SpringBoard crashes</h3><p>SpringBoard is an iOS system process responsible for the Home Screen and much of the system interface. If it stops unexpectedly, the emulator may be unable to display its normal interface.</p><p>A crash message means the SpringBoard process did not remain running. The message alone does not identify the underlying cause, and it should not be treated as proof that the iOS kernel booted successfully.</p><div class="callout">Supernova-A16 is under development. A SpringBoard crash screen is relevant only after SpringBoard has actually started; earlier boot failures are a different issue.</div></div>
+        </article>
+        <article class="article" id="springboard-basics">
+          <div class="article-label">02 / iOS basics</div>
+          <div><h3>What SpringBoard does</h3><p>SpringBoard presents the iOS Home Screen, app icons, and other parts of the system interface. It is separate from the emulator application and from the iOS kernel.</p><p>That distinction matters when troubleshooting: a kernel boot issue, a userspace startup issue, and a SpringBoard crash happen at different stages.</p></div>
+        </article>
+        <article class="article" id="restart">
+          <div class="article-label">03 / Recovery</div>
+          <div><h3>Restarting the emulator</h3><p>If the emulator displays a restart option after a SpringBoard crash, use its normal restart control. If logs are available, save them first so useful diagnostic information is not lost.</p><ol class="steps"><li><span><strong>Save available logs.</strong> Keep the output surrounding the failure, if the emulator provides it.</span></li><li><span><strong>Restart the emulator.</strong> Use the normal restart control rather than assuming the crash has repaired itself.</span></li><li><span><strong>Try again and observe.</strong> If the same problem returns, record what happened and include relevant logs in your report.</span></li></ol><div class="callout">Restarting is a troubleshooting attempt, not a guarantee that the underlying issue is fixed.</div></div>
+        </article>
+        <article class="article" id="developer">
+          <div class="article-label">04 / Project info</div>
+          <div><h3>Reporting a problem</h3><p>Useful reports describe what you were doing, what appeared on screen, and what the emulator logged. Include the emulator version or commit when available.</p><p>Build success alone does not mean iOS or SpringBoard has booted. Clearly distinguish compile errors, early boot failures, kernel output, and SpringBoard failures.</p><p>Never include passwords, account tokens, private keys, or other sensitive information in a public issue.</p></div>
+        </article>
       </section>
-      <section class="section" id="springboard-basics">
-        <h2>What is SpringBoard?</h2>
-        <p class="lead">SpringBoard is the part of iOS that presents the Home Screen, app icons, and other system interface features. It is not the same thing as the emulator itself or the iOS kernel.</p>
-      </section>
-      <section class="section" id="restart">
-        <h2>Restarting the emulator</h2>
-        <ol class="steps">
-          <li><strong>Save any available logs</strong> before restarting, if the emulator provides them.</li>
-          <li><strong>Restart the emulator</strong> using its normal restart control.</li>
-          <li><strong>Try launching again.</strong> If the same crash returns, record what happened and include relevant logs when reporting the issue.</li>
-        </ol>
-        <p class="small">A restart is a troubleshooting attempt, not a guarantee that the underlying issue is fixed.</p>
-      </section>
-      <section class="section" id="developer">
-        <h2>Developer information</h2>
-        <p class="lead">Supernova-A16 is an ongoing development project. Build success does not necessarily mean that iOS or SpringBoard has booted successfully.</p>
-        <p>When reporting a problem, include the emulator version, the steps that led to the issue, and any available logs. Do not include passwords, account tokens, or other private information.</p>
-        <p><a class="inline" href="https://github.com/piegeneral/Supernova-A16">Supernova-A16 source repository ↗</a></p>
+
+      <section class="repo-panel">
+        <div><h2>Want to follow development?</h2><p>Visit the Supernova-A16 source repository for project code and development updates.</p></div>
+        <a class="btn btn-primary" href="https://github.com/piegeneral/Supernova-A16">Open GitHub repository ↗</a>
       </section>
     </main>
-    <footer>Supernova-A16 Help Center · Independent project documentation · <span id="year"></span></footer>
+
+    <footer><span><span class="footer-brand">Supernova-A16</span> · Help Center</span><span>Documentation for an evolving project · <span id="year"></span></span></footer>
   </div>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const search = document.getElementById("topicSearch");
+    const cards = [...document.querySelectorAll("#topicGrid .card")];
+    const empty = document.getElementById("emptyState");
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const match = (card.innerText + " " + card.dataset.search).toLowerCase().includes(query);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      empty.style.display = visible ? "none" : "block";
+    });
+  </script>
 </body>
 </html>
