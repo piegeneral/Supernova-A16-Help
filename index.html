@@ -63,6 +63,7 @@
       <div class="hero-actions">
         <a class="btn btn-primary" href="#topics">Explore help topics <span aria-hidden="true">↓</span></a>
         <a class="btn btn-secondary" href="#springboard">SpringBoard crash guide</a>
+        <a class="btn btn-secondary" href="#ipa-center">Community IPA Center</a>
       </div>
       <div class="hero-foot"><span>◈ <b>Project documentation</b></span><span>⌁ <b>Emulator troubleshooting</b></span><span>◎ <b>iPhone-friendly</b></span></div>
     </header>
@@ -86,6 +87,7 @@
           <a class="card" data-search="project status support scope iPhone 15 A16 development working boot springboard" href="#project-status"><span class="card-icon" aria-hidden="true">◉</span><span class="tag">Project status</span><h3>What is actually working?</h3><p>Understand the project's target and the difference between planned support and verified results.</p></a>
           <a class="card" data-search="boot stages qemu firmware device tree kernel xnu userspace springboard serial uart" href="#boot-stages"><span class="card-icon" aria-hidden="true">⇢</span><span class="tag">Boot process</span><h3>Understanding the boot stages</h3><p>See where firmware, the kernel, userspace, and SpringBoard fit into the process.</p></a>
           <a class="card" data-search="xmake build dependency version apt compile setup error" href="#build-issues"><span class="card-icon" aria-hidden="true">⚙</span><span class="tag">Build help</span><h3>Build and dependency issues</h3><p>Recognize common toolchain problems and collect the details needed to fix them.</p></a>
+          <a class="card" data-search="community ipa center submit upload download import review approved applications" href="#ipa-center"><span class="card-icon" aria-hidden="true">⇧</span><span class="tag">Community</span><h3>Community IPA Center</h3><p>Submit an authorized IPA for review and learn how approved packages will be published.</p></a>
         </div>
         <div class="empty" id="emptyState" role="status">No matching topics. Try a different search.</div>
       </section>
@@ -138,6 +140,20 @@
             <p><strong>Missing dependency:</strong> record the exact package or library name, the requested version, the detected version, and the command that failed. Avoid randomly changing multiple dependencies at once.</p>
             <p><strong>CI or firmware-fetch failure:</strong> include the failed workflow step and its first meaningful error. A green build job and a successful firmware-fetch job prove different things.</p>
             <div class="callout">Do not paste access tokens, private keys, passwords, or unredacted secrets into public logs or GitHub issues.</div>
+          </div>
+        </article>
+        <article class="article" id="ipa-center">
+          <div class="article-label">08 / Community IPA Center</div>
+          <div><h3>Submit an IPA for review</h3>
+            <p>Community members can propose an IPA by opening a structured submission in the Help Center repository. The submission asks for the app name, version, source, download location, compatibility information, and confirmation that the submitter is authorized to distribute it.</p>
+            <p><strong>Submissions are public GitHub issues.</strong> After you tap the button, GitHub opens the submission form. Fill it out and tap <em>Create</em> to send it. A draft that is not created has not been submitted.</p>
+            <div class="hero-actions ipa-actions"><a class="btn btn-primary" href="https://github.com/piegeneral/Supernova-A16-Help/issues/new?template=ipa-submission.yml">Submit an IPA ↗</a><a class="btn btn-secondary" href="https://github.com/piegeneral/Supernova-A16-Help/issues">View submissions ↗</a></div>
+            <ol class="steps">
+              <li><span><strong>Submitted.</strong> The new issue appears in the repository Issues tab for review.</span></li>
+              <li><span><strong>Under review.</strong> The maintainer checks the source, permission to distribute, package details, and compatibility claims. Do not install unverified files.</span></li>
+              <li><span><strong>Approved or declined.</strong> Only authorized, reviewed packages can be added to the public download library. Approval does not guarantee compatibility with every device or installer.</span></li>
+            </ol>
+            <div class="callout">This first version collects submission details and a download/source link; it does not upload IPA binaries directly to GitHub Pages. Approved files can later be hosted through GitHub Releases. Do not submit paid, cracked, pirated, or otherwise unauthorized apps.</div>
           </div>
         </article>
       </section>
