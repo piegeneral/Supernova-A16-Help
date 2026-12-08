@@ -163,9 +163,9 @@
               <li><span><strong>Under review.</strong> The maintainer checks the source, permission to distribute, package details, and compatibility claims. Do not install unverified files.</span></li>
               <li><span><strong>Approved or declined.</strong> Only authorized, reviewed packages can be added to the public download library. Approval does not guarantee compatibility with every device or installer.</span></li>
             </ol>
-            <div class="callout">After reviewing a submission, the maintainer can publish it by commenting <code>/approve-ipa</code> on that issue. GitHub Actions then downloads the direct IPA link, checks the archive and app metadata, publishes a GitHub Release asset, and updates this library. Do not submit paid, cracked, pirated, or otherwise unauthorized apps.</div>
+            <div class="callout">After reviewing a submission, the maintainer can publish it by commenting <code>/approve-ipa</code> on that issue. GitHub Actions then downloads the direct IPA link, checks the ZIP archive structure and app metadata, publishes a GitHub Release asset, and updates this library. Do not submit paid, cracked, pirated, or otherwise unauthorized apps.</div>
             <h3 style="margin-top:25px">Approved community apps</h3>
-            <p>Only packages that have passed maintainer review and automated IPA checks appear here.</p>
+            <p>Only packages that have passed maintainer review and basic archive/metadata validation appear here. These checks do not guarantee an app is malware-free.</p>
             <div id="ipaLibraryStatus" class="empty" style="display:block" role="status">Loading approved packages…</div>
             <div id="ipaLibrary" class="ipa-library-grid" aria-live="polite"></div>
           </div>
