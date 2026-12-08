@@ -27,7 +27,7 @@ body:
     id: download_url
     attributes:
       label: IPA download link
-      description: Link to the IPA file or an official release page. Do not link to pirated or unauthorized copies.
+      description: Direct HTTPS download link to the .ipa file, hosted on GitHub or GitHub Releases. A release-page URL is not enough; the workflow needs the actual file link. Do not link to pirated or unauthorized copies.
       placeholder: https://…
     validations:
       required: true
