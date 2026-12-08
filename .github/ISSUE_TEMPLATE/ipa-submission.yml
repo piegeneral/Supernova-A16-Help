@@ -1,0 +1,67 @@
+name: IPA submission
+description: Submit an app package for review in the Supernova-A16 community library.
+title: "[IPA submission]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. This is a public issue: anything entered here will be visible to anyone. Do not include private account details or secrets.
+        Submissions are reviewed before anything can be listed for download. This form collects a source/download link; it does not upload the IPA file itself.
+  - type: input
+    id: app_name
+    attributes:
+      label: App name
+      description: The name users will see in the community library.
+      placeholder: Example App
+    validations:
+      required: true
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: download_url
+    attributes:
+      label: IPA download link
+      description: Link to the IPA file or an official release page. Do not link to pirated or unauthorized copies.
+      placeholder: https://…
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Developer or original source
+      description: Official website, source repository, or developer release page.
+      placeholder: https://…
+    validations:
+      required: true
+  - type: input
+    id: compatibility
+    attributes:
+      label: iOS compatibility
+      description: State the minimum/maximum iOS version if known; write "Unknown" if unverified.
+      placeholder: iOS 16 and later / Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: App details
+      description: What does the app do? Include any known signing or installation notes.
+      placeholder: Briefly describe the app and how its compatibility was established.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Distribution permission
+      options:
+        - label: I am the developer, the rights holder, or have permission to share this exact IPA publicly; this is not a cracked, paid-app bypass, or unauthorized copy.
+          required: true
+        - label: I understand this submission is public and that submitting it does not mean it is approved or safe to install.
+          required: true
