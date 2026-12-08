@@ -26,7 +26,7 @@ def fail(message):
     raise SystemExit("IPA publish failed: " + message)
 
 def field(body, heading):
-    pattern = r"^### " + re.escape(heading) + r"\\s*\\n+(.*?)(?=\\n### |\\Z)"
+    pattern = r"^### " + re.escape(heading) + r"\s*\n+(.*?)(?=\n### |\Z)"
     match = re.search(pattern, body, re.M | re.S)
     if not match:
         fail("Missing form field: " + heading)
@@ -112,14 +112,18 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         ipa_path = Path(temp) / filename
         size = download(download_url, ipa_path)
-        digest = hashlib.sha256(ipa_path.read_bytes()).hexdigest()
+        hasher = hashlib.sha256()
+        with open(ipa_path, "rb") as source_file:
+            for chunk in iter(lambda: source_file.read(1024 * 1024), b""):
+                hasher.update(chunk)
+        digest = hasher.hexdigest()
         try:
             with zipfile.ZipFile(ipa_path) as archive:
                 bad = archive.testzip()
                 if bad:
                     fail("IPA archive integrity check failed.")
                 plist_names = [n for n in archive.namelist()
-                               if re.fullmatch(r"Payload/[^/]+\\.app/Info\\.plist", n)]
+                               if re.fullmatch(r"Payload/[^/]+\.app/Info\.plist", n)]
                 if not plist_names:
                     fail("Archive does not contain Payload/*.app/Info.plist.")
                 if len(plist_names) != 1:
@@ -161,7 +165,7 @@ def main():
         "issue_number": ISSUE
     })
     catalog.sort(key=lambda item: item["app_name"].lower())
-    catalog_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\\n")
+    catalog_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")
 
     subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
     subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
