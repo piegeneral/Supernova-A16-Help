@@ -91,6 +91,10 @@ def main():
     ))
     if issue.get("pull_request"):
         fail("Pull requests cannot be published as IPA submissions.")
+    if not (issue.get("title") or "").startswith("[IPA submission]:"):
+        fail("This issue is not an IPA submission.")
+    if issue.get("state") != "open":
+        fail("Only open submissions can be published.")
     body = issue.get("body") or ""
     app_name = field(body, "App name")
     version = field(body, "App version")
@@ -119,6 +123,9 @@ def main():
         digest = hasher.hexdigest()
         try:
             with zipfile.ZipFile(ipa_path) as archive:
+                entries = archive.infolist()
+                if len(entries) > 50000 or sum(entry.file_size for entry in entries) > 1024 * 1024 * 1024:
+                    fail("IPA archive exceeds the safe inspection limits.")
                 bad = archive.testzip()
                 if bad:
                     fail("IPA archive integrity check failed.")
@@ -128,6 +135,9 @@ def main():
                     fail("Archive does not contain Payload/*.app/Info.plist.")
                 if len(plist_names) != 1:
                     fail("Expected one main app bundle in the IPA.")
+                plist_info = archive.getinfo(plist_names[0])
+                if plist_info.file_size > 5 * 1024 * 1024:
+                    fail("App Info.plist is unexpectedly large.")
                 info = plistlib.loads(archive.read(plist_names[0]))
         except (zipfile.BadZipFile, KeyError, plistlib.InvalidFileException) as exc:
             fail("File is not a valid readable iOS IPA: " + str(exc))
