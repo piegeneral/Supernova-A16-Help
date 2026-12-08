@@ -35,3 +35,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: gh issue comment "$ISSUE_NUMBER" --repo "$GH_REPO" --body "Approved and published to the Supernova-A16 Community IPA Library. The website catalog will update after the Pages deployment finishes."
+
+      - name: Report publication failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --repo "$GH_REPO" --body "Automatic publication did not finish. The maintainer should check the Publish approved community IPA workflow run for the validation or upload error."
