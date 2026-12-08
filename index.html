@@ -59,7 +59,7 @@
     <header class="hero">
       <div class="eyebrow">Support & documentation</div>
       <h1>Find your way <span>forward.</span></h1>
-      <p class="hero-copy">Clear answers for Supernova-A16. Explore troubleshooting guides, understand the iOS boot process, and find the right place to report a problem.</p>
+      <p class="hero-copy">A practical guide to Supernova-A16: project scope, build troubleshooting, the iOS boot sequence, and how to report problems with useful evidence.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#topics">Explore help topics <span aria-hidden="true">↓</span></a>
         <a class="btn btn-secondary" href="#springboard">SpringBoard crash guide</a>
@@ -69,7 +69,7 @@
 
     <aside class="notice" aria-label="SpringBoard support notice">
       <div class="notice-icon" aria-hidden="true">!</div>
-      <div><strong>Seeing a SpringBoard crash message?</strong><p>Start with the crash guide. It explains what the message means, what a restart can do, and what information is useful when reporting the issue.</p></div>
+      <div><strong>Important: Supernova-A16 is still under development.</strong><p>The goal is genuine iPhone 15 / A16-class iOS boot, ultimately reaching SpringBoard. A successful compile or an emulator window opening does not by itself prove that the target kernel or Home Screen has booted.</p></div>
     </aside>
 
     <main>
@@ -83,6 +83,9 @@
           <a class="card" data-search="what is springboard ios home screen icons interface basics" href="#springboard-basics"><span class="card-icon" aria-hidden="true">▦</span><span class="tag">iOS basics</span><h3>What is SpringBoard?</h3><p>Learn what SpringBoard does and how it fits into iOS.</p></a>
           <a class="card" data-search="restart reboot emulator recovery launch again" href="#restart"><span class="card-icon" aria-hidden="true">↻</span><span class="tag">Recovery</span><h3>Restarting the emulator</h3><p>When to restart, what to save first, and what to do if the issue returns.</p></a>
           <a class="card" data-search="developer report issue logs bug source repository" href="#developer"><span class="card-icon" aria-hidden="true">⌘</span><span class="tag">Project info</span><h3>Developer information</h3><p>Find the source repository and learn what to include in a useful issue report.</p></a>
+          <a class="card" data-search="project status support scope iPhone 15 A16 development working boot springboard" href="#project-status"><span class="card-icon" aria-hidden="true">◉</span><span class="tag">Project status</span><h3>What is actually working?</h3><p>Understand the project's target and the difference between planned support and verified results.</p></a>
+          <a class="card" data-search="boot stages qemu firmware device tree kernel xnu userspace springboard serial uart" href="#boot-stages"><span class="card-icon" aria-hidden="true">⇢</span><span class="tag">Boot process</span><h3>Understanding the boot stages</h3><p>See where firmware, the kernel, userspace, and SpringBoard fit into the process.</p></a>
+          <a class="card" data-search="xmake build dependency version apt compile setup error" href="#build-issues"><span class="card-icon" aria-hidden="true">⚙</span><span class="tag">Build help</span><h3>Build and dependency issues</h3><p>Recognize common toolchain problems and collect the details needed to fix them.</p></a>
         </div>
         <div class="empty" id="emptyState" role="status">No matching topics. Try a different search.</div>
       </section>
@@ -104,6 +107,38 @@
         <article class="article" id="developer">
           <div class="article-label">04 / Project info</div>
           <div><h3>Reporting a problem</h3><p>Useful reports describe what you were doing, what appeared on screen, and what the emulator logged. Include the emulator version or commit when available.</p><p>Build success alone does not mean iOS or SpringBoard has booted. Clearly distinguish compile errors, early boot failures, kernel output, and SpringBoard failures.</p><p>Never include passwords, account tokens, private keys, or other sensitive information in a public issue.</p></div>
+        </article>
+        <article class="article" id="project-status">
+          <div class="article-label">05 / Project status</div>
+          <div><h3>What Supernova-A16 is—and what is not yet proven</h3>
+            <p>Supernova-A16 is a development project based on ChefKiss Inferno, a heavily modified QEMU-based project for cross-platform Apple ARM device emulation. The Supernova-A16 target is genuine iPhone 15 / A16-class support—not simply an iPhone-like skin or a mock Home Screen.</p>
+            <p>The long-term milestone is a real iOS kernel boot followed by genuine userspace startup and SpringBoard. Treat that as the project goal, not as a completed capability unless a reproducible boot test demonstrates it.</p>
+            <div class="callout">A successful build confirms that the code compiled. It does not confirm that the correct device firmware, DeviceTree, kernel, hardware model, or SpringBoard is working.</div>
+          </div>
+        </article>
+        <article class="article" id="boot-stages">
+          <div class="article-label">06 / Boot process</div>
+          <div><h3>How to tell which boot stage failed</h3>
+            <p>Boot troubleshooting is easier when reports identify the last stage that produced verified output. These stages are a diagnostic map, not a claim that every stage is currently working.</p>
+            <ol class="steps">
+              <li><span><strong>Build and launch.</strong> The emulator compiles and starts. This verifies the host-side build and launch path only.</span></li>
+              <li><span><strong>Device and firmware setup.</strong> The emulator must use device-specific information and compatible firmware assets. Do not substitute guessed identifiers or data from a different Apple chip.</span></li>
+              <li><span><strong>Early boot and kernel.</strong> Look for real serial/UART output or other direct evidence that the intended XNU kernel has begun executing.</span></li>
+              <li><span><strong>Userspace startup.</strong> After the kernel, system services and the iOS userspace environment must start successfully.</span></li>
+              <li><span><strong>SpringBoard.</strong> Only once the genuine iOS interface process starts can a Home Screen or SpringBoard crash be reported as such.</span></li>
+            </ol>
+            <div class="callout">If there is no verified kernel output, report an early-boot or launch failure—not a SpringBoard crash.</div>
+          </div>
+        </article>
+        <article class="article" id="build-issues">
+          <div class="article-label">07 / Build help</div>
+          <div><h3>Build tools and dependency errors</h3>
+            <p>When a build stops, capture the first actual error and the tool version printed immediately before it. Later errors can be consequences of the first failure.</p>
+            <p><strong>xmake version mismatch:</strong> if the project reports that xmake 3.0.0 or newer is required but the environment provides an older 2.x release, the installed build tool does not meet the project's requirement. Updating the project source will not fix an outdated executable by itself.</p>
+            <p><strong>Missing dependency:</strong> record the exact package or library name, the requested version, the detected version, and the command that failed. Avoid randomly changing multiple dependencies at once.</p>
+            <p><strong>CI or firmware-fetch failure:</strong> include the failed workflow step and its first meaningful error. A green build job and a successful firmware-fetch job prove different things.</p>
+            <div class="callout">Do not paste access tokens, private keys, passwords, or unredacted secrets into public logs or GitHub issues.</div>
+          </div>
         </article>
       </section>
 
