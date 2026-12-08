@@ -26,6 +26,13 @@
     .article{display:grid;grid-template-columns:190px 1fr;gap:26px;padding:26px 0;border-top:1px solid #ffffff16}.article-label{color:#85baff;font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.article h3{margin:0 0 8px;font-size:20px;letter-spacing:-.4px}.article p{margin:0 0 10px;color:#a5b3c7;font-size:14px}.article p:last-child{margin-bottom:0}
     .steps{display:grid;gap:10px;margin:17px 0 0;padding:0;list-style:none;counter-reset:step}.steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;color:#aab8cb;font-size:14px}.steps li:before{content:counter(step);display:grid;place-items:center;width:29px;height:29px;border:1px solid #6ca9ed55;border-radius:9px;background:#80baff12;color:#b8d8ff;font-size:12px;font-weight:750}.steps strong{color:#f1f5fb}
     .callout{margin:20px 0 0;padding:15px 17px;border-left:2px solid #78cbd7;background:#10212a;color:#a8c4ce;font-size:13px;border-radius:0 10px 10px 0}
+    .ipa-upload{margin:18px 0 20px;padding:18px;border:1px solid #527fb05c;border-radius:15px;background:linear-gradient(145deg,#14243a,#101725)}
+    .ipa-upload label{display:block;margin-bottom:8px;color:#dceaff;font-size:13px;font-weight:700}
+    .ipa-upload input[type=file]{display:block;width:100%;padding:13px;border:1px dashed #7399c5;border-radius:11px;background:#0b1421;color:#c4d4e8;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .ipa-file-info{margin:10px 0;color:#a9bfd8;font-size:13px;overflow-wrap:anywhere}
+    .ipa-upload button{padding:10px 14px;border:1px solid #ffffff26;border-radius:10px;background:#ffffff0c;color:#9ba9bb;font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    .ipa-upload button:disabled{opacity:.55;cursor:not-allowed}
+    .ipa-upload-note{margin:10px 0 0;color:#9aabc1;font-size:12px}
     .ipa-library-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
     .ipa-entry{padding:17px;border:1px solid #ffffff1c;border-radius:14px;background:linear-gradient(145deg,#142238,#101725);min-width:0}
     .ipa-entry h4{margin:0 0 4px;font-size:16px;overflow-wrap:anywhere}
@@ -156,6 +163,13 @@
           <div class="article-label">08 / Community IPA Center</div>
           <div><h3>Submit an IPA for review</h3>
             <p>Community members can propose an IPA by opening a structured submission in the Help Center repository. The submission asks for the app name, version, source, download location, compatibility information, and confirmation that the submitter is authorized to distribute it.</p>
+            <div class="ipa-upload" aria-labelledby="ipa-picker-label">
+              <label id="ipa-picker-label" for="ipaFile">Choose an IPA from your iPhone Files app</label>
+              <input id="ipaFile" type="file" accept=".ipa,application/octet-stream">
+              <p class="ipa-file-info" id="ipaFileInfo" aria-live="polite">No file selected. Choose an .ipa file to see its name and size.</p>
+              <button id="ipaUploadButton" type="button" disabled>Upload IPA — connection not set up</button>
+              <p class="ipa-upload-note" id="ipaUploadStatus" role="status">The file picker is ready, but uploads are not enabled yet. The private Supabase storage bucket and its upload permissions must be configured first. Selecting a file here does not upload or submit it.</p>
+            </div>
             <p><strong>Submissions are public GitHub issues.</strong> After you tap the button, GitHub opens the submission form. Fill it out and tap <em>Create</em> to send it. A draft that is not created has not been submitted.</p>
             <div class="hero-actions ipa-actions"><a class="btn btn-primary" href="https://github.com/piegeneral/Supernova-A16-Help/issues/new?template=ipa-submission.yml">Submit an IPA ↗</a><a class="btn btn-secondary" href="https://github.com/piegeneral/Supernova-A16-Help/issues">View submissions ↗</a></div>
             <ol class="steps">
@@ -249,6 +263,38 @@
             destination?.scrollIntoView({behavior:"smooth", block:"start"});
           }
         }
+      });
+
+      // iPhone Files picker preview. Upload stays disabled until the private
+      // Supabase bucket and server-side review workflow are configured.
+      const ipaInput = document.getElementById("ipaFile");
+      const ipaFileInfo = document.getElementById("ipaFileInfo");
+      const ipaUploadStatus = document.getElementById("ipaUploadStatus");
+      const maxIpaBytes = 500 * 1024 * 1024;
+      ipaInput.addEventListener("change", () => {
+        const file = ipaInput.files && ipaInput.files[0];
+        if (!file) {
+          ipaFileInfo.textContent = "No file selected.";
+          ipaUploadStatus.textContent = "Choose an .ipa file. Upload is not enabled until the secure storage connection is configured.";
+          return;
+        }
+        if (!file.name.toLowerCase().endsWith(".ipa")) {
+          ipaInput.value = "";
+          ipaFileInfo.textContent = "That file does not have an .ipa extension.";
+          ipaUploadStatus.textContent = "Please select an IPA package. Nothing was uploaded.";
+          return;
+        }
+        if (file.size > maxIpaBytes) {
+          ipaInput.value = "";
+          ipaFileInfo.textContent = "That file is larger than the current 500 MiB limit.";
+          ipaUploadStatus.textContent = "Choose a smaller IPA. Nothing was uploaded.";
+          return;
+        }
+        const size = file.size < 1024 * 1024
+          ? (file.size / 1024).toFixed(1) + " KB"
+          : (file.size / (1024 * 1024)).toFixed(1) + " MB";
+        ipaFileInfo.textContent = file.name + " · " + size;
+        ipaUploadStatus.textContent = "File selected on this device only. Upload is still disabled until Supabase storage and review permissions are configured.";
       });
 
       runSearch();
