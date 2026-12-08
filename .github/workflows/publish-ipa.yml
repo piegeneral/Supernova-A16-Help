@@ -4,6 +4,10 @@ on:
   issue_comment:
     types: [created]
 
+concurrency:
+  group: community-ipa-catalog
+  cancel-in-progress: false
+
 permissions:
   contents: write
   issues: write
