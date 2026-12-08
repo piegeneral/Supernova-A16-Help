@@ -138,11 +138,21 @@ def main():
         actual_version = str(info.get("CFBundleShortVersionString") or version)
         min_ios = str(info.get("MinimumOSVersion") or "Not specified")
 
-        subprocess.run([
-            "gh", "release", "create", tag, str(ipa_path), "--repo", REPO,
-            "--title", f"{app_name} {actual_version}",
-            "--notes", f"Community submission #{ISSUE}.\n\nSource: {source_url}\nBundle ID: {bundle_id}\nSHA-256: {digest}\n\nPublished after maintainer review."
-        ], check=True)
+        release_exists = subprocess.run(
+            ["gh", "release", "view", tag, "--repo", REPO],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+        ).returncode == 0
+        if release_exists:
+            subprocess.run(
+                ["gh", "release", "upload", tag, str(ipa_path), "--repo", REPO, "--clobber"],
+                check=True
+            )
+        else:
+            subprocess.run([
+                "gh", "release", "create", tag, str(ipa_path), "--repo", REPO,
+                "--title", f"{app_name} {actual_version}",
+                "--notes", f"Community submission #{ISSUE}.\\n\\nSource: {source_url}\\nBundle ID: {bundle_id}\\nSHA-256: {digest}\\n\\nPublished after maintainer review."
+            ], check=True)
 
     download_asset = f"https://github.com/{REPO}/releases/download/{tag}/{urllib.parse.quote(filename)}"
     catalog_path = Path("community/ipa-catalog.json")
