@@ -1,0 +1,33 @@
+name: Publish approved community IPA
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: github.event.issue.pull_request == null && github.event.comment.user.login == 'piegeneral' && github.event.comment.body == '/approve-ipa'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: true
+
+      - name: Validate and publish IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: python3 scripts/publish_ipa.py
+
+      - name: Confirm publication on submission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE_NUMBER" --repo "$GH_REPO" --body "Approved and published to the Supernova-A16 Community IPA Library. The website catalog will update after the Pages deployment finishes."
